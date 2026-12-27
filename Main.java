@@ -1,56 +1,111 @@
-package com.rental.app;
-
-import com.rental.model.*;
-import com.rental.insurance.Insurable;
-import com.rental.service.BillingService;
-import com.rental.service.RentalPrinter;
+import java.time.LocalDate;
+import java.util.*;
 
 public class Main {
 
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException{
 
-        Customer customer = new Customer(
-                101,
-                "Ganga",
-                "9876543210"
-        );
+        // 1. Create Learner objects
 
-        Vehicle car = new Car("TN01AB1234", 5);
+        Learner learner1 = new Learner("L101", "Asha", "Kumar");
+        Learner learner2 = new Learner("L102", "Bala", "Raj");
+        Learner learner3 = new Learner("L103", "Divya", "Sharma");
 
-        Rental rental = new Rental(
-                1001,
-                car,
-                customer,
-                5
-        );
+        // 2. Create Course objects
 
-        int lateDays = 2;
+        Course course1 = new Course("JAVA01", "Java Programming");
 
-        BillingService billingService = new BillingService();
+        Course sameCourse = new Course("JAVA01", "Java Programming");
 
-        RentalPrinter printer = new RentalPrinter();
+        // 3. HashMap using Learner and Course as keys
 
-        double total = billingService.calculateTotal(
-                rental,
-                lateDays
-        );
+        Map<Learner, Map<Course, List<AttendanceRecord>>> attendanceMap =
+                new HashMap<>();
 
-        printer.printRentalDetails(
-                rental,
-                lateDays,
-                total
-        );
+        List<AttendanceRecord> records1 = new ArrayList<>();
 
-        // Insurance demonstration
+        records1.add(new AttendanceRecord(
+                "L101", "JAVA01",
+                LocalDate.of(2024, 3, 1), "P"));
 
-        System.out.println("\n========== INSURANCE ==========");
+        records1.add(new AttendanceRecord(
+                "L101", "JAVA01",
+                LocalDate.of(2024, 3, 2), "P"));
 
-        if (car instanceof Insurable) {
+        records1.add(new AttendanceRecord(
+                "L101", "JAVA01",
+                LocalDate.of(2024, 3, 3), "A"));
 
-            Insurable insurable = (Insurable) car;
+        records1.add(new AttendanceRecord(
+                "L101", "JAVA01",
+                LocalDate.of(2024, 3, 4), "P"));
 
-            System.out.println("Insurance Amount: Rs. " +
-                    insurable.calculateInsurance());
+        records1.add(new AttendanceRecord(
+                "L101", "JAVA01",
+                LocalDate.of(2024, 3, 5), "P"));
+
+        Map<Course, List<AttendanceRecord>> courseMap = new HashMap<>();
+
+        courseMap.put(course1, records1);
+
+        attendanceMap.put(learner1, courseMap);
+
+        // Test HashMap key equality
+
+        System.out.println("Course equality: " +
+                course1.equals(sameCourse));
+
+        System.out.println("Course hash codes equal: " +
+                (course1.hashCode() == sameCourse.hashCode()));
+
+        System.out.println("Attendance map lookup: " +
+                attendanceMap.get(learner1).get(sameCourse).size());
+
+        // 4. Generate attendance report
+
+        AttendanceReport.generateReport(records1, learner1.toString());
+
+        // 5. Parse attendance input
+
+        System.out.println("\nATTENDANCE PARSING");
+        System.out.println("-".repeat(40));
+
+        String[] inputLines = {
+                "L101|Asha|2024-03-01|P",
+                "L102|Bala|2024-03-01|A",
+                "L103|Divya|2024-03-01|P",
+                "L104|Kiran|2024-03-01|X",
+                "L105|Meena|InvalidDate|P",
+                "L106|2024-03-01|P"
+        };
+
+        List<AttendanceRecord> parsedRecords = new ArrayList<>();
+
+        for (String line : inputLines) {
+
+            AttendanceRecord record = AttendanceParser.parseLine(line);
+
+            if (record != null) {
+                parsedRecords.add(record);
+            }
+        }
+
+        // 6. Display parsed records
+
+        System.out.println("\nSuccessfully parsed records:");
+
+        for (AttendanceRecord record : parsedRecords) {
+            System.out.println(record);
+        }
+
+        // 7. Demonstrate String classes
+
+        System.out.println("\nSTRING DEMONSTRATION");
+        try {
+            StringThreadDemo.main(new String[0]);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.out.println("Thread execution interrupted");
         }
     }
 }
