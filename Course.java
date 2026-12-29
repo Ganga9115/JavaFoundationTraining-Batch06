@@ -1,46 +1,27 @@
-import java.util.Objects;
+
+package com.waitlist.app;
 
 public class Course {
 
-    private String courseId;
     private String courseName;
+    private int capacity;
 
-    public Course(String courseId, String courseName) {
-        this.courseId = courseId;
+    public Course(String courseName, int capacity) {
         this.courseName = courseName;
-    }
-
-    public String getCourseId() {
-        return courseId;
+        this.capacity = capacity;
     }
 
     public String getCourseName() {
         return courseName;
     }
 
-    @Override
-    public boolean equals(Object obj) {
-
-        if (this == obj) {
-            return true;
-        }
-
-        if (obj == null || getClass() != obj.getClass()) {
-            return false;
-        }
-
-        Course course = (Course) obj;
-
-        return Objects.equals(courseId, course.courseId);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(courseId);
+    public int getCapacity() {
+        return capacity;
     }
 
     @Override
     public String toString() {
-        return courseName;
+        return "Course: " + courseName +
+                ", Capacity: " + capacity;
     }
 }

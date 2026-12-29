@@ -1,52 +1,85 @@
-import java.util.Objects;
 
-public class Learner {
+package com.waitlist.app;
 
-    private String learnerId;
-    private String firstName;
-    private String lastName;
+import java.time.LocalDate;
 
-    public Learner(String learnerId, String firstName, String lastName) {
-        this.learnerId = learnerId;
-        this.firstName = firstName;
-        this.lastName = lastName;
+public class Learner implements Comparable<Learner> {
+
+    private int id;
+    private String name;
+    private String courseName;
+    private int score;
+    private LocalDate registrationDate;
+    private int seniority;
+
+    public Learner(int id, String name, String courseName,
+                   int score, LocalDate registrationDate, int seniority) {
+        this.id = id;
+        this.name = name;
+        this.courseName = courseName;
+        this.score = score;
+        this.registrationDate = registrationDate;
+        this.seniority = seniority;
     }
 
-    public String getLearnerId() {
-        return learnerId;
+    public int getId() {
+        return id;
     }
 
-    public String getFirstName() {
-        return firstName;
+    public String getName() {
+        return name;
     }
 
-    public String getLastName() {
-        return lastName;
+    public String getCourseName() {
+        return courseName;
     }
 
+    public int getScore() {
+        return score;
+    }
+
+    public LocalDate getRegistrationDate() {
+        return registrationDate;
+    }
+
+    public int getSeniority() {
+        return seniority;
+    }
+
+    // Natural ordering: highest score first
+    @Override
+    public int compareTo(Learner other) {
+        return Integer.compare(other.score, this.score);
+    }
+
+    // Same ID means duplicate learner registration
     @Override
     public boolean equals(Object obj) {
-
         if (this == obj) {
             return true;
         }
 
-        if (obj == null || getClass() != obj.getClass()) {
+        if (!(obj instanceof Learner)) {
             return false;
         }
 
-        Learner learner = (Learner) obj;
-
-        return Objects.equals(learnerId, learner.learnerId);
+        Learner other = (Learner) obj;
+        return this.id == other.id;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(learnerId);
+        return Integer.hashCode(id);
     }
 
     @Override
     public String toString() {
-        return firstName + " " + lastName;
+        return "Learner{id=" + id +
+                ", name='" + name + '\'' +
+                ", course='" + courseName + '\'' +
+                ", score=" + score +
+                ", registrationDate=" + registrationDate +
+                ", seniority=" + seniority +
+                '}';
     }
 }
